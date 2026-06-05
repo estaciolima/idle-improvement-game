@@ -1,50 +1,87 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: template -> 1.0.0
+Modified principles:
+- Template principle 1 -> Playable Loop First
+- Template principle 2 -> Windows Runtime
+- Template principle 3 -> Local And Offline
+- Template principle 4 -> Simple Save State
+- Template principle 5 -> Lightweight Verification
+Added sections:
+- Minimum Technical Constraints
+- Development Workflow
+Removed sections:
+- None
+Templates requiring updates:
+- updated: .specify/templates/plan-template.md
+- updated: .specify/templates/tasks-template.md
+- no change required: .specify/templates/spec-template.md
+- not present: .specify/templates/commands/*.md
+Follow-up TODOs:
+- None
+-->
+# Idle Improvement Game Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Playable Loop First
+Every feature MUST preserve a working idle-game loop: the player can start the
+game, see progress change over time, make at least one meaningful upgrade or
+improvement choice, and observe the result. Cosmetic or structural work MUST NOT
+break the loop.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Windows Runtime
+The game MUST run on Windows without requiring developer-only tooling. Each
+release or demo build MUST include clear launch instructions for Windows users.
+Platform-specific behavior MUST be checked on Windows before being considered
+done.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Local And Offline
+The game MUST be playable locally and offline. Network services, accounts,
+remote leaderboards, telemetry, and cloud saves are out of scope unless a future
+constitution amendment explicitly allows them.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Simple Save State
+If the game stores progress, it MUST use a local save format that can survive
+closing and reopening the game. Save handling MUST tolerate missing or invalid
+save files by starting a new game instead of crashing.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Lightweight Verification
+Every completed change MUST be verified by the smallest useful check: an
+automated test, a build command, or a manual smoke test on Windows. The exact
+check used MUST be recorded in the implementation notes or final summary.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Minimum Technical Constraints
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+The project SHOULD stay a single simple game application unless a feature proves
+that a separate tool, server, or package is necessary. Dependencies MUST be kept
+small and justified by direct gameplay, build, packaging, or testing value.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The target platform is Windows. Other platforms MAY work, but they MUST NOT make
+the Windows experience harder to launch, package, or verify.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+
+Work SHOULD be delivered in small playable increments. Plans and task lists MUST
+identify how the change affects the playable loop, Windows launch behavior, save
+state when relevant, and verification.
+
+Before marking work complete, the contributor MUST run the chosen verification
+check and record the result.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes conflicting project guidance. Amendments MUST be
+made by editing this file, updating the version and amendment date, and checking
+the Spec Kit templates for consistency.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+Versioning follows semantic versioning:
+- MAJOR for removing or redefining a core principle.
+- MINOR for adding a new principle or required section.
+- PATCH for wording clarifications that do not change project obligations.
+
+Compliance is reviewed during planning and before completion of each feature.
+Any intentional violation MUST be documented with the reason and the simpler
+alternative that was rejected.
+
+**Version**: 1.0.0 | **Ratified**: 2026-06-05 | **Last Amended**: 2026-06-05

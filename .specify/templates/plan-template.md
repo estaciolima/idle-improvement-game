@@ -26,9 +26,9 @@
 
 **Testing**: [e.g., pytest, XCTest, cargo test or NEEDS CLARIFICATION]
 
-**Target Platform**: [e.g., Linux server, iOS 15+, WASM or NEEDS CLARIFICATION]
+**Target Platform**: [e.g., Windows desktop, WASM, Linux server or NEEDS CLARIFICATION]
 
-**Project Type**: [e.g., library/cli/web-service/mobile-app/compiler/desktop-app or NEEDS CLARIFICATION]
+**Project Type**: [e.g., desktop game, web game, library/cli/web-service or NEEDS CLARIFICATION]
 
 **Performance Goals**: [domain-specific, e.g., 1000 req/s, 10k lines/sec, 60 fps or NEEDS CLARIFICATION]
 
@@ -40,7 +40,11 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- Playable loop: [Explain how the feature preserves start -> progress -> upgrade/improvement -> visible result]
+- Windows runtime: [Confirm target Windows launch/build path and any Windows-specific checks]
+- Local/offline: [Confirm no required network service/account, or document approved exception]
+- Save state: [If progress changes, explain local save behavior and invalid-save handling]
+- Verification: [Name the smallest useful build/test/manual smoke check]
 
 ## Project Structure
 
