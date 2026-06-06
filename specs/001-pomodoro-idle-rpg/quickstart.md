@@ -16,6 +16,10 @@
 
 Expected result: the game opens to the Initial Screen.
 
+Implementation note: Godot 4.6.3 was installed with winget and the project
+loads successfully in headless validation. The game also launches as a visible
+Windows debug window through the installed Godot executable.
+
 ## Smoke Test: New Character
 
 1. Start with no valid save profile.
@@ -81,3 +85,5 @@ Expected result: the game does not crash and allows starting a new character.
 
 Expected result: the exported build launches without developer-only tooling and
 preserves local save behavior.
+
+Record the result in `tests/smoke/windows-export.md`.

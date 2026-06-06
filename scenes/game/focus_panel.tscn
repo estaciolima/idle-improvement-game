@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3 uid="uid://focuspanel"]
+
+[ext_resource type="Script" path="res://scripts/ui/focus_panel.gd" id="1"]
+
+[node name="FocusPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 86)
+script = ExtResource("1")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Focus25Button" type="Button" parent="Row"]
+layout_mode = 2
+text = "25"
+
+[node name="Focus40Button" type="Button" parent="Row"]
+layout_mode = 2
+text = "40"
+
+[node name="Focus60Button" type="Button" parent="Row"]
+layout_mode = 2
+text = "60"
+
+[node name="UnlimitedButton" type="Button" parent="Row"]
+layout_mode = 2
+text = "Unlimited"
+
+[node name="EndButton" type="Button" parent="Row"]
+layout_mode = 2
+text = "End"
+disabled = true
+
+[node name="TimerLabel" type="Label" parent="Row"]
+layout_mode = 2
+text = "Timer: --:--"
+

@@ -1,0 +1,29 @@
+; Engine configuration file.
+; It is best edited using the Godot editor.
+
+config_version=5
+
+[application]
+
+config/name="Pomodoro Idle RPG"
+run/main_scene="res://scenes/boot/initial_screen.tscn"
+config/features=PackedStringArray("4.2")
+config/icon="res://assets/sprites/ui/icon.svg"
+
+[autoload]
+
+GameState="*res://scripts/autoload/game_state.gd"
+SaveService="*res://scripts/autoload/save_service.gd"
+ConfigService="*res://scripts/autoload/config_service.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+

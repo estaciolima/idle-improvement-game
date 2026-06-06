@@ -1,0 +1,24 @@
+[gd_scene load_steps=2 format=3 uid="uid://relaxpanel"]
+
+[ext_resource type="Script" path="res://scripts/ui/relax_panel.gd" id="1"]
+
+[node name="RelaxPanel" type="PanelContainer"]
+custom_minimum_size = Vector2(0, 82)
+script = ExtResource("1")
+
+[node name="Row" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RelaxButton" type="Button" parent="Row"]
+layout_mode = 2
+text = "Relax"
+
+[node name="ReturnButton" type="Button" parent="Row"]
+layout_mode = 2
+text = "Return"
+
+[node name="RecoveryLabel" type="Label" parent="Row"]
+layout_mode = 2
+text = "Recovery: idle"
+
