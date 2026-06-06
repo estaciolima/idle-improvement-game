@@ -10,7 +10,14 @@ Use this layout for game art:
 
 ## Recommended First Real Sprites
 
-Start small:
+For the MVP, start with a selectable character rather than layered
+customization. Current character assets:
+
+- `assets/sprites/characters/fighter2_idle_sheet.png`: copied source sheet.
+- `assets/sprites/characters/fighter2_idle_preview.png`: first 32x32 frame used
+  in the character selection screen.
+
+To add another selectable character, start small:
 
 1. One base chibi body sprite, 96x96 PNG.
 2. Three hair overlays, same canvas size.
@@ -26,7 +33,7 @@ Create or edit a source file in `assets/aseprite/`, then export PNG layers to
 the matching `assets/sprites/` folder. Use nearest-neighbor/pixel-perfect export
 settings and avoid scaling inside the source asset.
 
-When replacing current placeholders, keep the existing file names first. For
-example, replace `assets/sprites/characters/body_a.svg` with
-`assets/sprites/characters/body_a.png`, then update script preloads that point
-to `body_a.svg`.
+Add the cropped preview PNG to `assets/sprites/characters/`, then register its
+key in `scripts/models/character_customization.gd` and its texture in
+`scripts/ui/character_customizer.gd`, `scripts/ui/main_game.gd`, and
+`scripts/ui/encounter_view.gd`.

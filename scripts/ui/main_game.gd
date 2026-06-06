@@ -21,9 +21,7 @@ const EnemyClass = preload("res://scripts/models/enemy.gd")
 var combat_system = CombatSystemClass.new()
 
 var body_textures := {
-	"body_a": preload("res://assets/sprites/characters/body_a.svg"),
-	"body_b": preload("res://assets/sprites/characters/body_b.svg"),
-	"body_c": preload("res://assets/sprites/characters/body_c.svg"),
+	"fighter2": load("res://assets/sprites/characters/fighter2_idle_preview.png"),
 }
 
 
@@ -57,9 +55,8 @@ func _refresh_profile() -> void:
 	level_label.text = "Level %d" % profile.level
 	experience_label.text = "XP: %d / %d" % [profile.experience, profile.experience_to_next_level]
 	hp_label.text = "HP: %d / %d" % [profile.hp, profile.max_hp]
-	var body_key := profile.customization.body_style
-	if body_textures.has(body_key):
-		character_preview.texture = body_textures[body_key]
+	var character_key := _character_key(profile)
+	character_preview.texture = body_textures.get(character_key, body_textures["fighter2"])
 	encounter_view.bind_state(profile, GameState.current_enemy, GameState.current_mode, _action_text())
 
 
@@ -172,3 +169,11 @@ func _action_text() -> String:
 			return "Ready at camp."
 		_:
 			return "Preparing."
+
+
+func _character_key(profile) -> String:
+	if profile == null or profile.customization == null:
+		return "fighter2"
+	if "selected_character" in profile.customization and body_textures.has(profile.customization.selected_character):
+		return profile.customization.selected_character
+	return "fighter2"

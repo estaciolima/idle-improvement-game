@@ -7,9 +7,7 @@ extends PanelContainer
 @onready var action_label: Label = $Row/StateText/ActionLabel
 
 var character_textures := {
-	"body_a": preload("res://assets/sprites/characters/body_a.svg"),
-	"body_b": preload("res://assets/sprites/characters/body_b.svg"),
-	"body_c": preload("res://assets/sprites/characters/body_c.svg"),
+	"fighter2": load("res://assets/sprites/characters/fighter2_idle_preview.png"),
 }
 
 var enemy_textures := {
@@ -20,8 +18,7 @@ var enemy_textures := {
 
 
 func bind_state(profile, enemy, mode: String, action_text: String) -> void:
-	if profile != null and character_textures.has(profile.customization.body_style):
-		character_sprite.texture = character_textures[profile.customization.body_style]
+	character_sprite.texture = character_textures.get(_character_key(profile), character_textures["fighter2"])
 	mode_label.text = "Mode: %s" % mode.capitalize()
 	if enemy != null:
 		enemy_label.text = "Enemy: %s HP %d/%d" % [enemy.enemy_name, enemy.hp, enemy.max_hp]
@@ -32,3 +29,11 @@ func bind_state(profile, enemy, mode: String, action_text: String) -> void:
 		enemy_label.text = "Enemy: none"
 		enemy_sprite.visible = false
 	action_label.text = action_text
+
+
+func _character_key(profile) -> String:
+	if profile == null or profile.customization == null:
+		return "fighter2"
+	if "selected_character" in profile.customization and character_textures.has(profile.customization.selected_character):
+		return profile.customization.selected_character
+	return "fighter2"

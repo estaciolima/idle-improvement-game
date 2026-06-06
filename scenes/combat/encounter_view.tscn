@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://encounterview"]
 
 [ext_resource type="Script" path="res://scripts/ui/encounter_view.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/body_a.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/fighter2_idle_preview.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/slime.svg" id="3"]
 
 [node name="EncounterView" type="PanelContainer"]
@@ -41,4 +41,3 @@ layout_mode = 2
 texture = ExtResource("3")
 expand_mode = 1
 stretch_mode = 5
-

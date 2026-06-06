@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://maingame"]
 
 [ext_resource type="Script" path="res://scripts/ui/main_game.gd" id="1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/characters/body_a.svg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/characters/fighter2_idle_preview.png" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/game/focus_panel.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/game/relax_panel.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/combat/encounter_view.tscn" id="5"]
